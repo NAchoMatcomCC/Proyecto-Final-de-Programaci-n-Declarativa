@@ -40,3 +40,35 @@ pelicula(up,                         animacion,       docter,    2009,  96, 8.3)
 pelicula(el_resplandor,              terror,          kubrick,   1980, 146, 8.4).
 pelicula(get_out,                    terror,          peele,     2017, 104, 7.8).
 pelicula(el_silencio_de_los_corderos,suspenso,        demme,     1991, 118, 8.6).
+
+
+% ----------------------------------------------------------
+% USUARIOS
+% ----------------------------------------------------------
+usuario(ana).
+usuario(luis).
+usuario(marta).
+usuario(carlos).
+
+% Gustos (usan el operador propio le_gusta)
+ana    le_gusta ciencia_ficcion.
+ana    le_gusta animacion.
+luis   le_gusta accion.
+luis   le_gusta crimen.
+marta  le_gusta drama.
+marta  le_gusta suspenso.
+marta  le_gusta animacion.
+carlos le_gusta terror.
+carlos le_gusta aventura.
+carlos le_gusta ciencia_ficcion.
+
+% Peliculas ya vistas (operador propio ha_visto)
+ana    ha_visto inception.
+ana    ha_visto matrix.
+ana    ha_visto toy_story.
+luis   ha_visto pulp_fiction.
+luis   ha_visto the_dark_knight.
+marta  ha_visto forrest_gump.
+marta  ha_visto el_padrino.
+carlos ha_visto jurassic_park.
+carlos ha_visto alien.
