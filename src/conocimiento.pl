@@ -1,0 +1,42 @@
+:- module(conocimiento, [pelicula/6, usuario/1, le_gusta/2, ha_visto/2, valoracion/3, tiene_tiempo_hasta/2]).
+
+% ----------------------------------------------------------
+% BASE DE CONOCIMIENTO
+% pelicula(Titulo, Genero, Director, Anio, Minutos, Puntuacion)
+% ----------------------------------------------------------
+pelicula(matrix,                     ciencia_ficcion, wachowski, 1999, 136, 8.7).
+pelicula(inception,                  ciencia_ficcion, nolan,     2010, 148, 8.8).
+pelicula(interstellar,               ciencia_ficcion, nolan,     2014, 169, 8.7).
+pelicula(alien,                      ciencia_ficcion, scott,     1979, 117, 8.5).
+pelicula(blade_runner,               ciencia_ficcion, scott,     1982, 117, 8.1).
+pelicula(terminator_2,               ciencia_ficcion, cameron,   1991, 137, 8.6).
+pelicula(avatar,                     ciencia_ficcion, cameron,   2009, 162, 7.9).
+
+pelicula(el_padrino,                 drama,           coppola,   1972, 175, 9.2).
+pelicula(el_padrino_2,               drama,           coppola,   1974, 202, 9.0).
+pelicula(forrest_gump,               drama,           zemeckis,  1994, 142, 8.8).
+pelicula(la_lista_de_schindler,      drama,           spielberg, 1993, 195, 9.0).
+pelicula(cadena_perpetua,            drama,           darabont,  1994, 142, 9.3).
+
+pelicula(pulp_fiction,               crimen,          tarantino, 1994, 154, 8.9).
+pelicula(reservoir_dogs,             crimen,          tarantino, 1992,  99, 8.3).
+pelicula(goodfellas,                 crimen,          scorsese,  1990, 145, 8.7).
+pelicula(seven,                      crimen,          fincher,   1995, 127, 8.6).
+
+pelicula(the_dark_knight,            accion,          nolan,     2008, 152, 9.0).
+pelicula(gladiator,                  accion,          scott,     2000, 155, 8.5).
+pelicula(mad_max_fury_road,          accion,          miller,    2015, 120, 8.1).
+pelicula(die_hard,                   accion,          mctiernan, 1988, 132, 8.2).
+
+pelicula(jurassic_park,              aventura,        spielberg, 1993, 127, 8.2).
+pelicula(el_senor_de_los_anillos,    aventura,        jackson,   2001, 178, 8.9).
+pelicula(indiana_jones,              aventura,        spielberg, 1981, 115, 8.4).
+
+pelicula(toy_story,                  animacion,       lasseter,  1995,  81, 8.3).
+pelicula(coco,                       animacion,       unkrich,   2017, 105, 8.4).
+pelicula(el_viaje_de_chihiro,        animacion,       miyazaki,  2001, 125, 8.6).
+pelicula(up,                         animacion,       docter,    2009,  96, 8.3).
+
+pelicula(el_resplandor,              terror,          kubrick,   1980, 146, 8.4).
+pelicula(get_out,                    terror,          peele,     2017, 104, 7.8).
+pelicula(el_silencio_de_los_corderos,suspenso,        demme,     1991, 118, 8.6).
