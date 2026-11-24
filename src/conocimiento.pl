@@ -1,6 +1,17 @@
 :- module(conocimiento, [pelicula/6, usuario/1, le_gusta/2, ha_visto/2, valoracion/3, tiene_tiempo_hasta/2]).
 
 % ----------------------------------------------------------
+% OPERADORES PROPIOS
+% Deben declararse ANTES de usarlos en hechos y reglas.
+% ----------------------------------------------------------
+:- op(700, xfx, le_gusta).
+:- op(700, xfx, ha_visto).
+:- op(700, xfx, es_de_genero).
+:- op(700, xfx, dirigida_por).
+:- op(700, xfx, tiene_tiempo_hasta).
+
+
+% ----------------------------------------------------------
 % BASE DE CONOCIMIENTO
 % pelicula(Titulo, Genero, Director, Anio, Minutos, Puntuacion)
 % ----------------------------------------------------------
