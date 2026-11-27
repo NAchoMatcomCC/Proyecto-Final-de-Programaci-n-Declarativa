@@ -1,13 +1,16 @@
-:- module(motor, [recomendar/3]).
+% ==========================================================
+% MODULO motor
+% Motor de recomendacion: negacion, corte, aritmetica, razones,
+% findall y setof.
+% ==========================================================
+:- module(motor, [
+    recomendar/3, bien_valorada/1, 
+    cabe_en_su_tiempo/2, clasificar_duracion/2, 
+    gusta_el_genero/2
+]).
 :- use_module(conocimiento).
 
-% ----------------------------------------------------------
-% RELACIONES DERIVADAS
-% Permiten leer la base como lenguaje natural.
-% ----------------------------------------------------------
-Peli es_de_genero G   :- pelicula(Peli, G, _, _, _, _).
-duracion(Peli, M)     :- pelicula(Peli, _, _, _, M, _).
-puntuacion(Peli, S)   :- pelicula(Peli, _, _, _, _, S).
+
 
 
 % ----------------------------------------------------------

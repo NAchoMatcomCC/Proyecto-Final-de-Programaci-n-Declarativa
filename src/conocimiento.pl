@@ -1,4 +1,25 @@
-:- module(conocimiento, [pelicula/6, usuario/1, le_gusta/2, ha_visto/2, valoracion/3, tiene_tiempo_hasta/2]).
+% ==========================================================
+% MODULO conocimiento
+% Base de conocimiento (peliculas, usuarios, gustos, historial),
+% operadores propios y actualizacion de la base de datos dinamica.
+% ==========================================================
+:- module(conocimiento, [
+    % operadores propios: hay que EXPORTARLOS para que los modulos
+    % que importan este archivo puedan leer 'ana le_gusta accion'
+    op(700, xfx, le_gusta),
+    op(700, xfx, ha_visto),
+    op(700, xfx, es_de_genero),
+    op(700, xfx, dirigida_por),
+    op(700, xfx, tiene_tiempo_hasta),
+    % datos
+    pelicula/6, usuario/1, le_gusta/2, ha_visto/2,
+    valoracion/3, tiene_tiempo_hasta/2,
+    % relaciones derivadas
+    es_de_genero/2, duracion/2, puntuacion/2,
+    % actualizacion (assert/retract)
+    registrar_vista/3
+    
+]).
 
 % ----------------------------------------------------------
 % OPERADORES PROPIOS
@@ -9,6 +30,16 @@
 :- op(700, xfx, es_de_genero).
 :- op(700, xfx, dirigida_por).
 :- op(700, xfx, tiene_tiempo_hasta).
+
+
+% ----------------------------------------------------------
+% BASE DE DATOS DINAMICA
+% ----------------------------------------------------------
+:- dynamic usuario/1.
+:- dynamic le_gusta/2.
+:- dynamic ha_visto/2.
+:- dynamic tiene_tiempo_hasta/2.
+:- dynamic valoracion/3.      
 
 
 % ----------------------------------------------------------
@@ -83,3 +114,29 @@ marta  ha_visto forrest_gump.
 marta  ha_visto el_padrino.
 carlos ha_visto jurassic_park.
 carlos ha_visto alien.
+
+
+% ----------------------------------------------------------
+% RELACIONES DERIVADAS
+% Permiten leer la base como lenguaje natural.
+% ----------------------------------------------------------
+Peli es_de_genero G   :- pelicula(Peli, G, _, _, _, _).
+duracion(Peli, M)     :- pelicula(Peli, _, _, _, M, _).
+puntuacion(Peli, S)   :- pelicula(Peli, _, _, _, _, S).
+
+
+
+% ----------------------------------------------------------
+% ACTUALIZACION DE LA BASE DE DATOS
+% ----------------------------------------------------------
+
+% registrar_vista(+Usuario, +Pelicula, +Nota)
+% Si ya la habia registrado, reemplaza la valoracion.
+registrar_vista(U, Peli, Nota) :-
+    usuario(U),
+    pelicula(Peli, _, _, _, _, _),
+    integer(Nota), between(1, 5, Nota),
+    retractall(U ha_visto Peli),
+    retractall(valoracion(U, Peli, _)),
+    assertz(U ha_visto Peli),
+    assertz(valoracion(U, Peli, Nota)).
