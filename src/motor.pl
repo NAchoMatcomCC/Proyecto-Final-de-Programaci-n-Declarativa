@@ -4,7 +4,7 @@
 % findall y setof.
 % ==========================================================
 :- module(motor, [
-    recomendar/3, bien_valorada/1, 
+    recomendar/3, bien_valorada/1, recomendaciones_ordenadas/2,
     cabe_en_su_tiempo/2, clasificar_duracion/2, 
     gusta_el_genero/2
 ]).
