@@ -46,7 +46,17 @@ gusta_el_genero(U, Peli) :-
 
 
 recomendar(U, Peli, Razones) :-
-    usuario(U),
-    Peli es_de_genero G,
-    U le_gusta G,
-    Razones = [genero(G)].
+    usuario(U), no_vista(U, Peli), gusta_el_genero(U, Peli), cabe_en_su_tiempo(U, Peli),
+    findall(R, razon(U, Peli, R), Rs),
+    list_to_set(Rs, Razones).
+
+
+% Recomendaciones de mejor a peor puntuacion.
+% setof ordena los pares Puntuacion-Pelicula de menor a mayor
+% y elimina repetidos; despues se invierte la lista.
+recomendaciones_ordenadas(U, Lista) :-
+    (   setof(S-P, R^( recomendar(U, P, R), puntuacion(P, S) ), Asc)
+    ->  reverse(Asc, Desc),
+        pairs_values(Desc, Lista)
+    ;   Lista = []
+    ).
