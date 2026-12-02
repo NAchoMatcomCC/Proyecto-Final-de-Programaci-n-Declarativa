@@ -121,6 +121,8 @@ carlos ha_visto alien.
 % Permiten leer la base como lenguaje natural.
 % ----------------------------------------------------------
 Peli es_de_genero G   :- pelicula(Peli, G, _, _, _, _).
+Peli dirigida_por D   :- pelicula(Peli, _, D, _, _, _).
+anio(Peli, A)         :- pelicula(Peli, _, _, A, _, _).
 duracion(Peli, M)     :- pelicula(Peli, _, _, _, M, _).
 puntuacion(Peli, S)   :- pelicula(Peli, _, _, _, _, S).
 
@@ -140,3 +142,29 @@ registrar_vista(U, Peli, Nota) :-
     retractall(valoracion(U, Peli, _)),
     assertz(U ha_visto Peli),
     assertz(valoracion(U, Peli, Nota)).
+
+
+olvidar_vista(U, Peli) :-
+    retract(U ha_visto Peli),
+    retractall(valoracion(U, Peli, _)).
+
+agregar_gusto(U, G) :-
+    usuario(U),
+    genero_existente(G),
+    \+ U le_gusta G,
+    assertz(U le_gusta G).
+
+quitar_gusto(U, G) :-
+    retract(U le_gusta G),
+    !.
+
+nuevo_usuario(U, Minutos) :-
+    atom(U),
+    \+ usuario(U),
+    integer(Minutos), Minutos > 0,
+    assertz(usuario(U)),
+    assertz(U tiene_tiempo_hasta Minutos).
+
+genero_existente(G) :-
+    pelicula(_, G, _, _, _, _),
+    !.
