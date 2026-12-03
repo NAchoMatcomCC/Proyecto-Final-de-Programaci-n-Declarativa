@@ -17,7 +17,8 @@
     % relaciones derivadas
     es_de_genero/2, duracion/2, puntuacion/2,
     % actualizacion (assert/retract)
-    registrar_vista/3
+    registrar_vista/3, olvidar_vista/2, agregar_gusto/2, quitar_gusto/2,
+    nuevo_usuario/2, genero_existente/1
     
 ]).
 
@@ -115,6 +116,23 @@ marta  ha_visto el_padrino.
 carlos ha_visto jurassic_park.
 carlos ha_visto alien.
 
+% Valoraciones iniciales: valoracion(Usuario, Pelicula, Nota 1..5)
+valoracion(ana,    inception,     5).
+valoracion(ana,    matrix,        4).
+valoracion(ana,    toy_story,     5).
+valoracion(luis,   pulp_fiction,  5).
+valoracion(luis,   the_dark_knight, 4).
+valoracion(marta,  forrest_gump,  5).
+valoracion(marta,  el_padrino,    3).
+valoracion(carlos, jurassic_park, 4).
+valoracion(carlos, alien,         2).
+
+% Tiempo maximo que cada usuario dispone, en minutos
+ana    tiene_tiempo_hasta 170.
+luis   tiene_tiempo_hasta 150.
+marta  tiene_tiempo_hasta 200.
+carlos tiene_tiempo_hasta 140.
+
 
 % ----------------------------------------------------------
 % RELACIONES DERIVADAS
@@ -168,3 +186,15 @@ nuevo_usuario(U, Minutos) :-
 genero_existente(G) :-
     pelicula(_, G, _, _, _, _),
     !.
+
+% ----------------------------------------------------------
+% CONSULTAS DE CATALOGO CON setof (Conf. 6: setof, ^)
+% ----------------------------------------------------------
+
+% Todos los generos, ordenados y sin repetir.
+generos(Lista) :-
+    setof(G, P^D^A^M^S^pelicula(P, G, D, A, M, S), Lista).
+
+% Peliculas de un genero, ordenadas alfabeticamente.
+peliculas_de_genero(G, Lista) :-
+    setof(P, D^A^M^S^pelicula(P, G, D, A, M, S), Lista).
