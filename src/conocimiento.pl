@@ -15,10 +15,12 @@
     pelicula/6, usuario/1, le_gusta/2, ha_visto/2,
     valoracion/3, tiene_tiempo_hasta/2,
     % relaciones derivadas
-    es_de_genero/2, duracion/2, puntuacion/2,
+    es_de_genero/2, dirigida_por/2, anio/2, duracion/2, puntuacion/2,
     % actualizacion (assert/retract)
     registrar_vista/3, olvidar_vista/2, agregar_gusto/2, quitar_gusto/2,
     nuevo_usuario/2, genero_existente/1
+    % consultas con setof
+    generos/1, peliculas_de_genero/2
     
 ]).
 
