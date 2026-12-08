@@ -18,7 +18,7 @@
     es_de_genero/2, dirigida_por/2, anio/2, duracion/2, puntuacion/2,
     % actualizacion (assert/retract)
     registrar_vista/3, olvidar_vista/2, agregar_gusto/2, quitar_gusto/2,
-    nuevo_usuario/2, genero_existente/1
+    nuevo_usuario/2, genero_existente/1,
     % consultas con setof
     generos/1, peliculas_de_genero/2
     
