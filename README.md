@@ -17,7 +17,7 @@ sistema-experto-peliculas/
 |-- tests/
 |   `-- pruebas.pl          41 casos de prueba automaticos
 |-- docs/
-|   `-- memoria.tex         memoria del proyecto (LaTeX)
+|   `-- Informe.pdf        
 `-- README.md
 ```
 
@@ -59,12 +59,12 @@ Debe terminar con `Resumen: 41 de 41 pruebas correctas, 0 fallos.`
 
 | Concepto | Donde |
 |---|---|
-| Hechos, reglas y resolucion SLD (Conf. 1 a 3) | `conocimiento.pl`, `motor.pl`, `metainterprete.pl` |
-| Negacion como fracaso y corte (Conf. 4) | `no_vista/2`, `clasificar_duracion/2`, `gusta_el_genero/2` |
-| Aritmetica y operadores propios (Conf. 5) | `cabe_en_su_tiempo/2`, `bien_valorada/1`, `ana le_gusta accion` |
-| Base de datos dinamica (Conf. 6) | `registrar_vista/3`, `agregar_gusto/2`, `nuevo_usuario/2` |
-| `findall`, `setof` y `^` (Conf. 6) | `recomendar/3`, `generos/1`, `recomendaciones_ordenadas/2` |
-| Metaprogramacion (Conf. 6) | `texto_razon/2` (`=..`), `nombre_razon/2` (`functor/3`), `solve/2` |
+| Hechos, reglas y resolucion SLD | `conocimiento.pl`, `motor.pl`, `metainterprete.pl` |
+| Negacion como fracaso y corte | `no_vista/2`, `clasificar_duracion/2`, `gusta_el_genero/2` |
+| Aritmetica y operadores propios | `cabe_en_su_tiempo/2`, `bien_valorada/1`, `ana le_gusta accion` |
+| Base de datos dinamica | `registrar_vista/3`, `agregar_gusto/2`, `nuevo_usuario/2` |
+| `findall`, `setof` y `^`| `recomendar/3`, `generos/1`, `recomendaciones_ordenadas/2` |
+| Metaprogramacion | `texto_razon/2` (`=..`), `nombre_razon/2` (`functor/3`), `solve/2` |
 
 ## Notas de diseno
 
